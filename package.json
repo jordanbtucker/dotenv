@@ -1,0 +1,69 @@
+{
+  "name": "@ns84/dotenv",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Loads environment variables from a file",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "types": "./dist/index.d.ts",
+    "import": "./dist/index.mjs",
+    "require": "./dist/index.cjs"
+  },
+  "files": [
+    "./dist",
+    "./CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "keywords": [
+    "dotenv",
+    "env",
+    "environment"
+  ],
+  "homepage": "https://github.com/jordanbtucker/dotenv",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jordanbtucker/dotenv"
+  },
+  "bugs": {
+    "url": "https://github.com/jordanbtucker/dotenv/issues"
+  },
+  "author": {
+    "name": "Jordan Tucker",
+    "email": "jordanbtucker@gmail.com",
+    "url": "https://github.com/jordanbtucker"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/node": "^24.8.1",
+    "@vitest/coverage-v8": "^3.2.4",
+    "chalk": "^5.6.2",
+    "esbuild": "^0.25.11",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "scripts": {
+    "build": "npm run build:types && npm run build:mjs && npm run build:cjs",
+    "build:types": "tsc",
+    "build:mjs": "esbuild --bundle --format=esm --platform=node --target=node20.12.0 --outfile=./dist/index.mjs --sourcemap ./src/index.ts",
+    "build:cjs": "esbuild --bundle --format=cjs --platform=node --target=node20.12.0 --outfile=./dist/index.cjs --sourcemap ./src/index.ts",
+    "tsc:check": "tsc --noEmit",
+    "prettier:check": "prettier -c --log-level=warn .",
+    "prettier:write": "prettier -w --log-level=warn .",
+    "lint": "npm run tsc:check && npm run prettier:check",
+    "format": "npm run prettier:write",
+    "test": "vitest run --coverage --coverage.include=src --coverage.thresholds.100",
+    "bump": "tsx ./scripts/bump.ts",
+    "preversion": "git stash apply && npm run lint && npm test",
+    "version": "git add ./CHANGELOG.md && npm run build",
+    "prepublishOnly": "npm run lint && npm run build"
+  }
+}
