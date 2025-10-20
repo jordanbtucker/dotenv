@@ -1,6 +1,6 @@
 {
   "name": "@ns84/dotenv",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Loads environment variables from a file",
   "main": "./dist/index.cjs",
